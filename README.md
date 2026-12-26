@@ -562,9 +562,3 @@ disposable development database. Do not put Gemini credentials in Postman.
 - **Postman data persists:** The included collection creates synthetic users
   and forum records and does not clean them up.
 
-## Future Development
-
-Milestone 3 is planned, but the repository does not define its detailed scope.
-No Milestone 3 functionality is claimed as implemented here. Confirm its
-requirements before treating the placeholder RAG page or schema tables as
-finished features.
