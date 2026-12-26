@@ -6,8 +6,7 @@ import mysql from "mysql2/promise";
 
 // Create a reusable MySQL connection pool
 // Enable TLS when DB_SSL=true (required for TiDB Cloud).
-const ssl = process.env.DB_SSL === "true" ?
-    {
+const ssl = process.env.DB_SSL === "true" ? {
         ca: readFileSync(
             process.env.DB_SSL_CA_PATH || "/etc/secrets/tidb-ca.pem",
             "utf8"
@@ -78,7 +77,10 @@ export const withTransaction = async(work) => {
             await connection.rollback();
         } catch (rollbackError) {
             // The original failure is the one worth reporting.
-            console.error("Transaction rollback failed:", rollbackError ? .code);
+            console.error(
+                "Transaction rollback failed:",
+                rollbackError && rollbackError.code,
+            );
         }
         throw error;
     } finally {
