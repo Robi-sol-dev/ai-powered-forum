@@ -6,12 +6,10 @@ import mysql from "mysql2/promise";
 
 // Create a reusable MySQL connection pool
 // Enable TLS when DB_SSL=true (required for TiDB Cloud).
-const ssl = process.env.DB_SSL === "true" ? {
-        ca: readFileSync(
-            process.env.DB_SSL_CA_PATH || "/etc/secrets/tidb-ca.pem",
-            "utf8"
-        ),
-        rejectUnauthorized: true,
+const ssl =
+    process.env.DB_SSL === "true" ?
+    {
+        minVersion: "TLSv1.2",
     } :
     undefined;
 
